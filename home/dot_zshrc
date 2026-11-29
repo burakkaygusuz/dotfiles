@@ -1,20 +1,6 @@
 # Deduplicate PATH automatically in Zsh
 typeset -U path PATH fpath FPATH
 
-# Homebrew initialization (Apple Silicon)
-if [ -x /opt/homebrew/bin/brew ]; then
-    eval "$(/opt/homebrew/bin/brew shellenv zsh)"
-fi
-
-# Canonical PATH hierarchy (.local/bin > pnpm > python > homebrew > system)
-path=(
-    "$HOME/.local/bin"
-    "$PNPM_HOME"
-    "/opt/homebrew/opt/python@3.15/libexec/bin"
-    $path
-)
-export PATH
-
 # ------------------------------------------------------------------------------
 # SHELL BEHAVIOR & CONFIGURATION
 # ------------------------------------------------------------------------------

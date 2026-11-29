@@ -1,4 +1,12 @@
-# Homebrew initialization (Apple Silicon)
-if [ -x /opt/homebrew/bin/brew ]; then
-    eval "$(/opt/homebrew/bin/brew shellenv zsh)"
-fi
+# Restore canonical PATH order after macOS /etc/zprofile (path_helper)
+if [ -x /opt/homebrew/bin/brew ]; then eval "$(/opt/homebrew/bin/brew shellenv zsh)"; fi
+typeset -U path PATH
+path=(
+  "$HOME/.local/bin"
+  "$PNPM_HOME"
+  "/opt/homebrew/opt/python@3.15/libexec/bin"
+  /opt/homebrew/bin
+  /opt/homebrew/sbin
+  $path
+)
+export PATH

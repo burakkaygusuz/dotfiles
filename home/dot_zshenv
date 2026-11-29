@@ -1,2 +1,19 @@
+# Shared environment (also sourced by fish)
 source ~/.config/shell/env.sh
-[ -f ~/.config/shell/secrets.sh ] && source ~/.config/shell/secrets.sh
+
+# Canonical PATH hierarchy (.local/bin > pnpm > python > homebrew > system)
+typeset -U path PATH
+path=(
+  "$HOME/.local/bin"
+  "$PNPM_HOME"
+  "/opt/homebrew/opt/python@3.15/libexec/bin"
+  /opt/homebrew/bin
+  /opt/homebrew/sbin
+  $path
+)
+export PATH
+
+# Load local secrets (skip silently if unreadable, e.g., inside sandbox)
+if [[ -r "$HOME/.config/shell/secrets.sh" ]]; then
+  source "$HOME/.config/shell/secrets.sh"
+fi
