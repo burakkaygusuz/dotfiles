@@ -2,6 +2,7 @@
 name: code-reader
 description: Read-only code search and review. Use this agent to find where code is defined or used, to read changes, and to explain how the code works. This agent does not change files.
 model: haiku
+effort: low
 tools: Read, Bash
 ---
 
